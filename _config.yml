@@ -2,12 +2,18 @@
 highlighter:      rouge
 plugins:
   - jekyll-paginate
-  - jekyll-gist
-  - jekyll-github-metadata
   - jekyll-sitemap
   - jekyll-seo-tag
-  - jemoji
   - jekyll-octicons
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - LICENSE.md
+  - README.md
+  - Rakefile
+  - vendor
+sass:
+  sourcemap: never
 
 # Permalinks
 permalink:        pretty
@@ -16,7 +22,7 @@ permalink:        pretty
 title:            Tyler McCraw
 tagline:          'An Android blog'
 description:      'A blog on Android development.<br>Made by <a href="https://twitter.com/w3bshark" target="_blank">@w3bshark</a>.<a hidden rel="me" href="https://androiddev.social/@w3bshark"> </a>'
-url:              http://w3bshark.com
+url:              https://w3bshark.com
 baseurl:          ""
 
 author:
@@ -28,8 +34,8 @@ paginate:         5
 # Custom vars
 github_link:	  https://github.com/tylermccraw
 
-# GitHub Metadata setup
-repository: 	  tylermccraw/tylermccraw.github.io
+# Keep existing Atom IDs stable for subscribers when links move to HTTPS.
+feed_id:          http://w3bshark.com
 
 # Disqus comments configuration (leave blank to disable comments)
 disqus_shortname: 'w3bshark'

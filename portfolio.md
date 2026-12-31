@@ -73,7 +73,7 @@ title: Portfolio
 
 <!-- Open Source -->
 <h3 class="portfolio-header">Open Source</h3>
-{% assign allRepos = site.github.public_repositories | where: 'fork', 'false' %}
+{% assign allRepos = site.data.repositories %}
 {% assign groupedByStars = allRepos | sort: 'stargazers_count', 'last' | reverse | group_by: 'stargazers_count' %}
 <ul id="github-list">
 {% for group in groupedByStars %}
@@ -82,17 +82,13 @@ title: Portfolio
     <li>
       <div class="project-item">
         <div class="project-item-image"></div>
-        {% if repository.fork == false %}
-      	    <h3 class="project-item-header"><a href="{{ repository.html_url }}">{{ repository.name }}</a></h3>
-        {% else %}
-      	    <h3 class="project-item-header"><a href="{{ repository.html_url }}">{{ repository.name }}</a></h3>
-        {% endif %}
+        <h3 class="project-item-header"><a href="https://github.com/TylerMcCraw/{{ repository.name | escape }}">{{ repository.name | escape }}</a></h3>
         <div class="project-item-footer">
           <p style="opacity: 0.87"> <!-- Clean this up -->
             {% octicon star %} {{ repository.stargazers_count }} Stars &nbsp;&nbsp;&nbsp;{% octicon repo-forked %} {{ repository.forks_count }} Forks
           </p>
           <p style="opacity: 0.54">
-            {{ repository.description }}
+            {{ repository.description | escape }}
           </p>
         </div>
         <!-- <div class="project-item-action-bar">

@@ -1,9 +1,8 @@
 source 'https://rubygems.org'
 
-require 'json'
-require 'open-uri'
-
-gem 'github-pages', group: :jekyll_plugins
-gem 'jekyll-seo-tag'
-gem 'jemoji'
+gem 'bigdecimal' # Required by Liquid on Ruby 3.4 and later
+gem 'jekyll', '~> 4.4'
 gem 'jekyll-octicons'
+gem 'jekyll-paginate'
+gem 'jekyll-seo-tag'
+gem 'jekyll-sitemap'
